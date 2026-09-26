@@ -1,12 +1,9 @@
-# DAC
- INTERFACING DAC WITH 8086 KIT AND GENERATING SAWTOOTH AND SQUARE WAVEFORMS
+## INTERFACING DAC WITH 8086 KIT AND GENERATING SQUARE AND SAWTOOTH WAVEFORMS
 
-## AIM
-To write an assembly language program in 8086 to generate Sawtooth and Square waveforms using DAC.
+### AIM
+To write an assembly language program in 8086 to generate square and Sawtooth waveforms using DAC.
 
----
-
-## APPARATUS REQUIRED
+### APPARATUS REQUIRED
 
 | S. No | Item              | Specification   | Quantity |
 |-------|------------------|-----------------|----------|
@@ -14,33 +11,10 @@ To write an assembly language program in 8086 to generate Sawtooth and Square wa
 | 2     | Power Supply      | +5 V DC, +12 V DC | 1      |
 | 3     | DAC Interface board | -              | 1        |
 
----
 
-## ALGORITHM
-## Algorithm – Sawtooth Waveform
 
-1. Start.
-2. Initialize the 8255 PPI with Port A as output.
-3. Load `00H` into register `AL`.
-4. Send the contents of `AL` to the DAC through Port A.
-5. Increment the contents of `AL`.
-6. Repeat steps 4 and 5 until `AL` reaches `FFH`.
-7. Reset `AL` to `00H`.
-8. Repeat the process continuously to generate the sawtooth waveform.
-9. Stop.
+### ALGORITHM
 
-## Algorithm – Square Waveform
-
-1. Start.
-2. Initialize the 8255 PPI with Port A as output.
-3. Load `00H` into register `AL`.
-4. Send `00H` to the DAC through Port A.
-5. Introduce a delay.
-6. Load `FFH` into register `AL`.
-7. Send `FFH` to the DAC through Port A.
-8. Introduce a delay.
-9. Repeat steps 3 to 8 continuously to generate the square waveform.
-10. Stop.
 ### Measurement of Analog Voltage
 1. Send the digital value to DAC.  
 2. Read the corresponding analog value at its output.  
@@ -63,33 +37,12 @@ To write an assembly language program in 8086 to generate Sawtooth and Square wa
 
 ---
 
-## PROGRAMS
-```
-ORG 1000H
+### PROGRAMS
 
-START:  MOV AL,00H
-        OUT 0C8H,AL
-        CALL DELAY
-
-        MOV AL,0FFH
-        OUT 0C8H,AL
-        CALL DELAY
-
-        JMP START
-
-DELAY: MOV CX,0505H
-L1:    DEC CX
-       JNZ L1
-       RET
-
-END
-```
-
-# 8086 Assembly Programs – DAC Interfacing
- 
+### 8086 Assembly Programs – DAC Interfacing
 
 ## Program: Square Wave
-
+## Assembly Program  
 | Memory Location | Program     | Comments                          |
 |-----------------|-------------|-----------------------------------|
 | 1000            | MOV AL,00H  | Load 00H in Accumulator           |
@@ -108,17 +61,7 @@ END
 | 1108            |   RET |   RETURN TO MAIN PROGRAM      |
 
 
-# Program: Sawtooth wave
-ORG 1000H
-
-START: MOV AL,00H
-
-LOOP1: OUT 0C8H,AL
-       INC AL
-       JNC LOOP1
-       JMP START
-
-END
+## Program: Sawtooth wave
 
 ## Assembly Program
 
@@ -130,42 +73,35 @@ END
 | `1007`          | `JNC LOOP`           | Jump if no carry (continue loop) |
 | `1009`          | `JMP START`          | Go to starting location         |
 
----
+
 
 ## Tabulation
 
 | Waveform  | Amplitude | Time period | 
 |-----------|-----------|-------------|
-| Sawtooth  |           |             | 
-| Square    |           |             |
----
-
-## Model Graph
+| Square    |  5V       |     2.5ms   | 
+| Sawtooth  |   5V      |     2.5ms   |
 
 
-<img width="1523" height="860" alt="image" src="https://github.com/user-attachments/assets/28fa41ff-8dc2-46ad-9d6d-df99bd2468f2" />
+### MODEL GRAPH
+###### SAWTOOTH WAVEFORM   
+<img width="503" height="358" alt="image" src="https://github.com/user-attachments/assets/afaa8723-44f4-40d1-b942-21c12acec946" />
+
+###### SQUARE WAVEFORM   
+<img width="499" height="360" alt="image" src="https://github.com/user-attachments/assets/e70c766b-8556-4109-9155-c2708b91ac61" />
 
 
+### OUTPUT OF DAC USING DSO
+###### SAWTOOTH WAVEFORM  
+ <img width="531" height="299" alt="image" src="https://github.com/user-attachments/assets/56713a9e-c93f-4d91-876b-77f9014304bf" />
 
+###### SQUARE WAVEFORM  
+ <img width="533" height="357" alt="image" src="https://github.com/user-attachments/assets/a78e67ca-c3e1-4cba-91cf-efbde40456f2" />
 
-## OUTPUT IMAGE OF DAC(SAWTOOTH WAVE FROM DSO AND SQUARE WAVE FROM DSO)
-
-**Voltage
-  5V  ┌──────┐      ┌──────┐      ┌──────┐
-      │      │      │      │      │      │
-  0V  └──────┴──────┘      └──────┴──────┘
-          Time →**
-Voltage
-  5V       /|       /|       /|
-          / |      / |      / |
-         /  |     /  |     /  |
-  0V  ──/   └────/   └────/   └──
-          Time →
-
-
-## Result
+### RESULT
 
 Thus, the **DAC was interfaced with 8086** and different **waveforms** were successfully generated.
+
 
 
 
